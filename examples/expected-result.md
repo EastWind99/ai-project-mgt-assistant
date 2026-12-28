@@ -26,7 +26,7 @@ Options: apply 30 days to ticket copies too / leave tickets out of the limit / l
 | 3 | Project Home | New Q-002: who approves the $9,500 security test? Owner unassigned | "quote is $9,500" (Tom) |
 | 4 | Decision and Change Log | New D-002: keep conversation logs for 30 days, for privacy | "Dana agreed, go with 30" |
 | 5 | Scope and Requirements | Update REQ-004: 90 days → 30 days, to match D-002. Requirements aren't approved yet, so no change request is needed | Same as 4 |
-| 6 | Decision and Change Log | New C-001, Proposed: answer questions using customers' own outage data. This is out of scope today. About 3 more weeks plus another security review; cost not given | "3 more weeks" (Priya's guess) |
+| 6 | Decision and Change Log | New C-001, Proposed: answer questions using customers' own account data. This is out of scope today. About 3 more weeks plus another security review; cost not given | "3 more weeks" (Priya's guess) |
 | 7 | Risk Register | New R-004: a client agreement may limit use of outside AI services. Likelihood Medium, impact High (my suggestion). Owner unassigned | Raised by Tom |
 | 8 | Project Home | New Q-003: do we have to tell users they're talking to AI? Owner unassigned | "someone should ask legal" |
 | 9 | Project Home | Status: On track → At risk (my suggestion), because the security review is two weeks late and collides with the pilot | A and item 2 |
@@ -117,7 +117,7 @@ Only changed rows are shown. Every other row stays as it was.
 
 | ID | Change requested | Effect on scope | Effect on schedule | Effect on cost | Requested by | Approver | Status | Source |
 |---|---|---|---|---|---|---|---|---|
-| C-001 | Answer questions using customers' own outage data | Adds an item now listed as out of scope | About 3 more weeks, plus another security review (rough guess) | Not given | Dana | Dana | Proposed | Weekly sync, 2027-01-20 |
+| C-001 | Answer questions using customers' own account data | Adds an item now listed as out of scope | About 3 more weeks, plus another security review (rough guess) | Not given | Dana | Dana | Proposed | Weekly sync, 2027-01-20 |
 
 ## AI Chatbot: Stakeholders
 

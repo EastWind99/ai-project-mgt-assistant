@@ -76,7 +76,7 @@ An empty Budget table is fine. Mark checks 19 to 22 OK when no costs have come u
 
 | # | From | What should be true | Where to look |
 |---|---|---|---|
-| 35 | Planning | Risks are rated the same way across projects, using the PMO's definitions | Risk Register |
+| 35 | Planning | Risks are rated the same way across projects, using the agreed definitions | Risk Register |
 | 36 | Planning | Risks cover more than one area: people, technology, security, outside parties, dates | Risk Register |
 | 37 | Planning | Every risk has a likelihood and an impact | Risk Register |
 | 38 | Planning | Every open risk has an owner and a response | Risk Register |

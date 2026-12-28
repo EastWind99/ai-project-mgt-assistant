@@ -1,6 +1,6 @@
 # Rules
 
-Starting rules for approvals, risk ratings and data. Edit them to match your organization before you rely on them.
+Starting rules for approvals, risk ratings and data. The appropriate approval authority in your organization should review and edit them before anyone relies on them.
 
 ## Who can approve what
 

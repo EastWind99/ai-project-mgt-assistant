@@ -102,10 +102,10 @@ there: Dana, Priya, Marcus, Elena, Tom
 - marcus finished comparing vendors. leaning vendor B, cheaper and faster. Dana wants to see the numbers before she signs off
 - Elena went through the top 50 articles, 20 of them are out of date. she's the only writer. says she won't finish til around Mar 1 so prototype is going to slip. Marcus says no, he can demo on the 30 good ones, Feb 19 is fine. moved on
 - Tom - pen test firm can't start til Mar 8, report comes Mar 19. quote is $9,500
-- Dana asked if it can answer questions about the customer's own outage data, says they'll ask for it on day one. Priya guesses 3 more weeks plus security would have to look again
+- Dana asked if it can answer questions about the customer's own account data, says they'll ask for it on day one. Priya guesses 3 more weeks plus security would have to look again
 - logs: Tom doesn't like 90 days, privacy. Dana agreed, go with 30
 - Priya still worried about it making stuff up
-- Tom also said Northfield Power's contract has a clause about not sending their data to outside AI companies w/o written consent, need to look at that before customers get it
+- Tom also said Northfield Supply's contract has a clause about not sending their data to outside AI companies w/o written consent, need to look at that before customers get it
 - do we have to tell users they're talking to AI? someone should ask legal
 - Priya writing the 50 test questions by Jan 29
 - next sync Jan 27

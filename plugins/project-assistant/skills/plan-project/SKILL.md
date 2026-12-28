@@ -9,7 +9,7 @@ Turn a rough starting point into a first plan the team can correct. The plan is 
 
 Load the `process-update` skill as well. Use its page templates, rules, ID format and writing steps. If you can't load it, tell the user and return the plan in the chat without writing it.
 
-Read the section of `references/starters.md` that fits the project type.
+For a software project, also read `references/starters.md`.
 
 ## Steps
 

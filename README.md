@@ -2,7 +2,7 @@
 
 The AI Project Management Assistant is a Claude plugin that plans a project, keeps its records current, and answers questions about it. You give it a brief, meeting notes or a question. It reads the project's Confluence pages and Jira tasks, and it changes nothing until you approve.
 
-It is in pilot (version 0.4.2), so check its work before you rely on it.
+It is in pilot (version 0.4.3), so check its work before you rely on it.
 
 **Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
 
@@ -26,8 +26,7 @@ Each project has six Confluence pages: Project Home, Scope and Requirements, Sch
 
 - [ ] Everyone using it can use plugins in Claude
 - [ ] On a Team or Enterprise plan, a Claude owner has turned on Skills and Cowork, and allowed the Atlassian connector
-- [ ] Whoever owns project standards has reviewed [the rules file](plugins/project-assistant/skills/process-update/references/rules.md): who approves what, how risks are rated, and what data stays out
-- [ ] A utility project manager has corrected [the utility planning prompts](plugins/project-assistant/skills/plan-project/references/starters.md), if utility projects will use it
+- [ ] The appropriate approval authority has reviewed [the rules file](plugins/project-assistant/skills/process-update/references/rules.md): who approves what, how risks are rated, and what data stays out
 
 ### For each project
 
@@ -159,7 +158,7 @@ Run the tests again whenever you change a skill or a rule.
 | [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The six pages and their columns |
 | [`rules.md`](plugins/project-assistant/skills/process-update/references/rules.md) | Approvals, risk ratings and data limits. Edit this first. |
 | [`process-map.md`](plugins/project-assistant/skills/gap-check/references/process-map.md) | The 40 checks, by area and phase |
-| [`starters.md`](plugins/project-assistant/skills/plan-project/references/starters.md) | Planning prompts for software and utility projects |
+| [`starters.md`](plugins/project-assistant/skills/plan-project/references/starters.md) | Planning prompts for software projects |
 | [`examples/`](examples) | A made-up project, meeting notes and sample results |
 
 Raise `version` in `plugin.json` with each release. Never put real project data in this repository. It belongs in Confluence and Jira.

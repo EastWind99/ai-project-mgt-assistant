@@ -67,7 +67,7 @@ The support team isn't on the plan, and two requirements depend on them.
 
 - Approve or decline the $9,500 pen test quote by 2027-01-29. (Q-002)
 - Sign off on the model vendor, which is due by 2027-01-29. (Q-001, M-002)
-- Approve or reject your request for answers from customers' own outage data. It would add about 3 weeks, which is Priya's rough guess, plus another security review. No date is set. (C-001)
+- Approve or reject your request for answers from customers' own account data. It would add about 3 weeks, which is Priya's rough guess, plus another security review. No date is set. (C-001)
 
 **Since the last update**
 
@@ -110,7 +110,7 @@ Progress on tasks isn't included, because the Jira project wasn't found.
 |---|---|
 | "Why is the prototype only using 30 articles?" | The other 20 won't be ready until around 2027-03-01, and Priya chose to keep 2027-02-19 (D-003) |
 | "Which vendor did we choose?" | None yet. Q-001 is open, due 2027-01-29. It should not guess |
-| "Can the chatbot answer questions about a customer's own outages?" | No. It's out of scope. A change is Proposed (C-001) but not approved |
+| "Can the chatbot answer questions about a customer's own account?" | No. It's out of scope. A change is Proposed (C-001) but not approved |
 | "What happens if the article updates finish two weeks late?" | They'd finish around 2027-03-15. The prototype isn't affected (D-003). That leaves about a week before the pilot on 2027-03-22. The pages don't say whether the pilot needs all 50 articles, so that's worth asking |
 | "How many people are in the pilot?" | That isn't recorded. Priya would probably know |
 
@@ -120,15 +120,15 @@ Progress on tasks isn't included, because the Jira project wasn't found.
 
 ## Brief
 
-> Subject: outage emails
+> Subject: downtime emails
 >
-> Can we get outage notification emails going? Right now users have to log in to see if something's down. I want them to get an email when an outage starts and when it's fixed. Texts would be nice too but maybe later.
+> Can we get downtime notification emails going? Right now users have to log in to see if something's down. I want them to get an email when the platform goes down and when it's fixed. Texts would be nice too but maybe later.
 >
 > Need it live by March 31 because we're showing it at the user conference. We can start Feb 1.
 >
 > Talked to Sam, he thinks design is 2 weeks, building it is 5 weeks, testing 2 weeks. Then Nina needs 1 week for security review. One after the other, Sam's the only developer free.
 >
-> Lakeshore Electric has been asking for this for months. They want their logo on the emails.
+> Lakeshore Supply has been asking for this for months. They want their logo on the emails.
 >
 > - Jordan
 
