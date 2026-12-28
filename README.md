@@ -2,7 +2,7 @@
 
 The AI Project Management Assistant is a Claude plugin that plans a project, keeps its records current, and answers questions about it. You give it a brief, meeting notes or a question. It reads the project's Confluence pages and Jira tasks, and it changes nothing until you approve.
 
-It is in pilot (version 0.4.3), so check its work before you rely on it.
+Always check its work in the beginning, before you rely on it.
 
 **Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
 
