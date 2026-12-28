@@ -1,2 +1,165 @@
-# ai-project-mgt-assistant
-The AI Project Management Assistant is a Claude plugin that plans a project, keeps its records current, and answers questions about it. You give it a brief, meeting notes or a question. It reads the project’s Confluence pages and Jira tasks, and it changes nothing until you approve.
+# AI Project Management Assistant
+
+The AI Project Management Assistant is a Claude plugin that plans a project, keeps its records current, and answers questions about it. You give it a brief, meeting notes or a question. It reads the project's Confluence pages and Jira tasks, and it changes nothing until you approve.
+
+It is in pilot (version 0.4.2), so check its work before you rely on it.
+
+**Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
+
+## What it does
+
+It has five skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
+
+| Skill | What it does | Say something like | Writes to Confluence or Jira? |
+|---|---|---|---|
+| `plan-project` | Turns a brief or idea into a draft plan, then creates the project's pages | "Turn this brief into a project plan" | After you approve |
+| `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
+| `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
+| `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
+| `ask-project` | Answers questions with sources, and compares options | "Why did we choose 30 days?" | Never |
+
+Each project has six Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, and Stakeholders. Tasks stay in Jira.
+
+## Before you start
+
+### Once for the organization
+
+- [ ] Everyone using it can use plugins in Claude
+- [ ] On a Team or Enterprise plan, a Claude owner has turned on Skills and Cowork, and allowed the Atlassian connector
+- [ ] Whoever owns project standards has reviewed [the rules file](plugins/project-assistant/skills/process-update/references/rules.md): who approves what, how risks are rated, and what data stays out
+- [ ] A utility project manager has corrected [the utility planning prompts](plugins/project-assistant/skills/plan-project/references/starters.md), if utility projects will use it
+
+### For each project
+
+- [ ] A named sponsor and project lead
+- [ ] A Confluence space that only the right people can open
+- [ ] A Jira project, and its key
+- [ ] A starting point: a brief, a spec, an email or a few sentences
+- [ ] Effort estimates from the people doing the work, if you have them
+- [ ] Client names, contract wording and client data removed from anything you will paste in
+
+A budget is optional. If there isn't one, that table stays empty.
+
+## Set it up
+
+### For yourself
+
+1. In Claude, open Plugins, select **Add**, and add a marketplace by URL: `https://github.com/EastWind99/ai-project-mgt-assistant`
+2. Install **AI Project Management Assistant**.
+
+If you don't see Add, your organization may not allow members to add their own plugins.
+
+### For an organization
+
+Claude's organization sync needs a private or internal GitHub repository, so it won't sync this public one directly. Make a private copy. That also lets you keep your own rules private.
+
+1. On this page, select **Code > Download ZIP** and unzip it.
+2. Create a private repository and add the files to its top level, including the `.claude-plugin` folder, which your computer may hide.
+3. Edit the rules file to match your organization.
+4. As a Claude owner, go to **Organization settings > Plugins & skills**, select **Add**, then **Sync from GitHub**, and choose your private copy.
+5. Leave **Sync automatically** on, so your changes reach everyone without a reinstall.
+6. To pilot on an Enterprise plan, set **Default access** to **Not available**. Then use **Group access** in the plugin's menu to give your pilot group **Available to install** or **Installed by default**.
+
+Updates to this public repository won't reach a private copy by themselves. Copy them over when you want them.
+
+Anthropic's guides cover [syncing from GitHub](https://claude.com/docs/plugins/org-sync) and [choosing who gets a plugin](https://claude.com/docs/plugins/admin).
+
+### Each user: connect and check
+
+1. Connect Atlassian in Claude with your own account. Claude can open only what you can open.
+2. Start a new chat and ask a question about a project you know, such as "When is the next milestone on [project]?"
+3. Check the answer against the Confluence page.
+
+## Using it in each phase
+
+Start a new chat for each task and name the project. The Phase field on Project Home tells the assistant which checks apply, so update it when the project moves on.
+
+### Initiating: agree on what the project is
+
+1. Paste in the brief and say "Turn this into a project plan."
+2. Answer its questions, up to five. If you don't know, say so and it will mark the blank.
+3. Confirm the goal, the sponsor, the project lead and who is affected.
+
+### Planning: build a plan people agree to
+
+1. Correct the draft, starting with "Check these first." Anything marked Suggested came from Claude, not your team.
+2. Get missing estimates from the people doing the work.
+3. Approve the draft, and let it create the six pages. It can also create Jira tasks from the work breakdown.
+4. Say "What are we missing?" and fix the top items.
+5. Take the plan to the sponsor. Once they approve, say "The sponsor approved the plan on [date]. Set the baseline."
+
+The baseline is the approved version of the dates, scope and budget. Later changes to it need the sponsor.
+
+### Executing: keep the record current
+
+After each meeting:
+
+1. Paste in the notes and say "Process these notes for [project]."
+2. Answer the items under "Needs your decision."
+3. Reply "approve all", or list the numbers to skip or change.
+
+Ask questions whenever you need to, such as "Is this in scope?" or "What happens if testing slips two weeks?"
+
+### Monitoring: do this throughout planning and executing
+
+| When | What to say |
+|---|---|
+| Every week | "Write a status update for the sponsor" |
+| Every two weeks, and before each milestone | "What are we missing?" |
+| Someone asks for a change to scope, dates or budget | "Log this change request," with the details |
+| The sponsor decides on a change | "The sponsor approved C-001 on [date]" |
+
+### Closing: finish and hand over
+
+1. Say "Move [project] to Closing," then "Are we ready to close this project?"
+2. Resolve or hand over anything still open: requirements, risks, questions and tasks.
+3. Ask "What did we decide and change on this project, and why?" Use the answer in your lessons learned, which you write up yourself.
+4. Ask for a final status report for the sponsor.
+
+## Approvals and data rules
+
+People make the decisions, and the assistant records them.
+
+| What | Who approves |
+|---|---|
+| New or updated risks, open questions, stakeholders and forecasts | The project lead, or the person running the update |
+| Recording a decision, or changing a requirement before requirements are approved | The project lead |
+| The first baseline, and any later change to baseline scope, dates or budget | The sponsor |
+
+**Never paste in** contract wording, client names, client data or passwords. The assistant leaves these off the pages, but it still reads whatever you give it, including pages you can open. The rule is an instruction, not a security control, so use Confluence permissions to limit access.
+
+## If something goes wrong
+
+| Problem | What to do |
+|---|---|
+| It can't find the project | Paste the link to the Project Home page |
+| It can't reach Confluence or Jira | Reconnect Atlassian in Claude, then start a new chat |
+| It says the Jira project doesn't exist | Correct the key on Project Home |
+| It wrote something wrong | Tell it what to correct, or restore the earlier version from the page's history in Confluence |
+| It missed or made up something | Skip that item, and tell whoever maintains your copy so the skill can be fixed |
+| Someone edited a page by hand | That's fine. Keep the columns and IDs as they are, and don't delete rows; change their status instead |
+
+## Test it
+
+The examples are made up, including the people, vendors and clients.
+
+1. Start a new chat with the plugin on.
+2. Attach [`examples/test-input.md`](examples/test-input.md) and say "Process these notes."
+3. Compare the reply with [`examples/expected-result.md`](examples/expected-result.md). Wording, item order and the numbers on new rows may differ. The facts and the questions raised should not.
+
+[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other four skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
+
+Run the tests again whenever you change a skill or a rule.
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| [`skills/`](plugins/project-assistant/skills) | The steps Claude follows for each skill |
+| [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The six pages and their columns |
+| [`rules.md`](plugins/project-assistant/skills/process-update/references/rules.md) | Approvals, risk ratings and data limits. Edit this first. |
+| [`process-map.md`](plugins/project-assistant/skills/gap-check/references/process-map.md) | The 40 checks, by area and phase |
+| [`starters.md`](plugins/project-assistant/skills/plan-project/references/starters.md) | Planning prompts for software and utility projects |
+| [`examples/`](examples) | A made-up project, meeting notes and sample results |
+
+Raise `version` in `plugin.json` with each release. Never put real project data in this repository. It belongs in Confluence and Jira.

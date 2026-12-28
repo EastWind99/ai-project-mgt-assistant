@@ -1,0 +1,9 @@
+{
+  "name": "project-assistant",
+  "displayName": "AI Project Management Assistant",
+  "version": "0.4.2",
+  "description": "Plans projects, keeps their Confluence pages current from meeting notes, finds gaps, writes status reports and answers questions.",
+  "author": {
+    "name": "EastWind99"
+  }
+}

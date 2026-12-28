@@ -1,0 +1,13 @@
+{
+  "name": "ai-project-mgt-assistant",
+  "owner": {
+    "name": "EastWind99"
+  },
+  "plugins": [
+    {
+      "name": "project-assistant",
+      "source": "./plugins/project-assistant",
+      "description": "Plans projects, keeps their Confluence pages current from meeting notes, finds gaps, writes status reports and answers questions."
+    }
+  ]
+}

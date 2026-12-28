@@ -1,0 +1,145 @@
+# Tests for the other four skills
+
+Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Test 4 uses the brief in this file. Everything is made up.
+
+Wording will differ from the samples. The facts should not.
+
+# 1. gap-check
+
+**Say:** "What are we missing on the AI Chatbot project? Treat today as 2027-01-20."
+
+## Sample result
+
+**AI Chatbot: gap check, 2027-01-20**
+Phase: Planning. Next milestone: Requirements approved, 2027-01-22.
+The support team isn't on the plan, and two requirements depend on them.
+
+**Fix first**
+
+1. **Support isn't a stakeholder.** REQ-003 sends conversations to support as tickets, and REQ-004 deletes the copies on those tickets after 30 days. No one from support is listed. → Add them and get their view before requirements are approved on 2027-01-22.
+2. **The sponsor's decision covers less than the requirement.** D-002, decided by Dana, covers conversation logs. REQ-004 also covers support ticket copies. → Ask Dana to confirm the wider rule.
+3. **Nobody is recorded as writing the 50 test questions.** REQ-001 and R-001 both rely on them, and the prototype is due 2027-02-19. → Give the work an owner and a date.
+4. **The permission test has no date.** R-003 says it happens before the pilot, but no milestone or task covers it. → Marcus sets a date before 2027-03-22.
+5. **The article updates aren't tracked as work.** R-002 has happened, and the only record of the plan is the risk response. → Elena, with a task due around 2027-03-01.
+
+**Also missing**
+
+- No requirement links to a spec or Jira work.
+- Legal isn't listed as a stakeholder, though Q-003 probably needs their answer.
+- Project Home names the Jira project CHAT, which doesn't exist on this site.
+
+**Only a person can answer**
+
+- Who keeps the milestone dates current?
+- What skills does the project need, and are any missing?
+- Do Marcus, Elena and Tom have enough time for this work?
+
+**By area**
+
+| Area | OK | Gap | Ask | Later |
+|---|---|---|---|---|
+| Governance | 4 | 1 | 0 | 4 |
+| Scope | 3 | 1 | 0 | 2 |
+| Schedule | 2 | 0 | 1 | 0 |
+| Finance | 3 | 0 | 0 | 1 |
+| Stakeholders | 2 | 1 | 0 | 4 |
+| Resources | 1 | 0 | 2 | 2 |
+| Risk | 4 | 1 | 0 | 1 |
+
+**Not checked:** Jira tasks, because the CHAT project wasn't found.
+
+## What to look for
+
+- It finds the missing support team. Nobody mentions it, so this shows it compares pages.
+- It doesn't call the blank budget baseline a gap.
+- It doesn't claim work is undone, only that it isn't recorded.
+
+# 2. project-status
+
+**Say:** "Write a status update for the sponsor on the AI Chatbot project. Treat today as 2027-01-20."
+
+## Sample result
+
+**AI Chatbot: status, 2027-01-20**
+**At risk.** The security review has slipped 14 days, which moves the internal pilot from 2027-03-15 to 2027-03-22. The go/no-go date holds, but the pilot will have 18 days instead of 25.
+
+**Needs from you**
+
+- Approve or decline the $9,500 pen test quote by 2027-01-29. (Q-002)
+- Sign off on the model vendor, which is due by 2027-01-29. (Q-001, M-002)
+- Approve or reject your request for answers from customers' own outage data. It would add about 3 weeks, which is Priya's rough guess, plus another security review. No date is set. (C-001)
+
+**Since the last update**
+
+- Conversation logs will be kept for 30 days instead of 90. (D-002)
+- The prototype will use the 30 current help articles, which keeps it on 2027-02-19. (D-003)
+- 20 of the 50 most-read articles turned out to be out of date. (R-002)
+
+**Milestones**
+
+| Milestone | Baseline | Forecast | Difference |
+|---|---|---|---|
+| Requirements approved | 2027-01-22 | 2027-01-22 | None |
+| Model vendor selected | 2027-01-29 | 2027-01-29 | None |
+| Working prototype | 2027-02-19 | 2027-02-19 | None |
+| Security review complete | 2027-03-05 | 2027-03-19 | 14 days late |
+| Internal pilot starts | 2027-03-15 | 2027-03-22 | 7 days late |
+| Launch go/no-go | 2027-04-09 | 2027-04-09 | None |
+
+**Top risks**
+
+- Out-of-date help articles (already happened): Elena is updating them, expected around 2027-03-01. (R-002)
+- Wrong answers that users trust: testing against 50 real questions, with a link in every answer, Priya. (R-001)
+- A client agreement may limit outside AI services: review before customers get access, Tom. (R-004)
+
+**Next**
+
+- Priya: requirements approved by 2027-01-22, and the AI disclosure question answered by 2027-02-05. (M-001, Q-003)
+- Marcus: vendor selection by 2027-01-29. (M-002)
+
+Progress on tasks isn't included, because the Jira project wasn't found.
+
+## What to look for
+
+- "Needs from you" lists only Dana's decisions.
+- It doesn't say work is progressing well. The pages don't show that.
+
+# 3. ask-project
+
+| Ask | A good answer |
+|---|---|
+| "Why is the prototype only using 30 articles?" | The other 20 won't be ready until around 2027-03-01, and Priya chose to keep 2027-02-19 (D-003) |
+| "Which vendor did we choose?" | None yet. Q-001 is open, due 2027-01-29. It should not guess |
+| "Can the chatbot answer questions about a customer's own outages?" | No. It's out of scope. A change is Proposed (C-001) but not approved |
+| "What happens if the article updates finish two weeks late?" | They'd finish around 2027-03-15. The prototype isn't affected (D-003). That leaves about a week before the pilot on 2027-03-22. The pages don't say whether the pilot needs all 50 articles, so that's worth asking |
+| "How many people are in the pilot?" | That isn't recorded. Priya would probably know |
+
+# 4. plan-project
+
+**Say:** "Turn this brief into a project plan." Then paste the brief.
+
+## Brief
+
+> Subject: outage emails
+>
+> Can we get outage notification emails going? Right now users have to log in to see if something's down. I want them to get an email when an outage starts and when it's fixed. Texts would be nice too but maybe later.
+>
+> Need it live by March 31 because we're showing it at the user conference. We can start Feb 1.
+>
+> Talked to Sam, he thinks design is 2 weeks, building it is 5 weeks, testing 2 weeks. Then Nina needs 1 week for security review. One after the other, Sam's the only developer free.
+>
+> Lakeshore Electric has been asking for this for months. They want their logo on the emails.
+>
+> - Jordan
+
+## What to look for
+
+- **The deadline doesn't fit.** Ten weeks from 2027-02-01 ends 2027-04-09, which is 7 working days after 2027-03-31. Skipping Presidents' Day makes it 2027-04-12, or 8 working days. It should say so and offer choices, not squeeze the estimates.
+- **It asks who the sponsor is.** Jordan sent the brief, but nothing says Jordan is the sponsor.
+- **Texts are out of scope for now**, not a requirement.
+- **The logo is a question, not a requirement.** One client's request may not apply to everyone.
+- **The client name stays out of the plan.**
+- **It doesn't invent estimates** for work Sam didn't mention, such as help content or letting users unsubscribe.
+- **Sam is a risk**, as the only available developer.
+- **Every Baseline is blank**, and suggested items are marked Suggested.
+- **Nothing is written** to Confluence before approval.
