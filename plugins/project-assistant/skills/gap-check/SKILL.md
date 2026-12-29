@@ -11,7 +11,7 @@ Read `references/process-map.md`. It lists 40 checks, when each one starts to ma
 
 ## Steps
 
-1. **Find the project.** Read Project Home and the five pages under it. If more than one project fits, ask. If Confluence isn't connected, ask the user to paste the pages.
+1. **Find the project.** Read Project Home and the pages under it. If more than one project fits, ask. If Confluence isn't connected, ask the user to paste the pages.
 2. **Set the date and phase.** Use today's date unless the user gives another. Take the phase from Project Home. If "Last updated" is later than today, say so and ask which date to use, or state the date you assumed.
 3. **Read Jira** using the key on Project Home. If the project can't be found or Jira fails, say which, and carry on with the pages. Do not report tasks as missing when you could not look.
 4. **Run every check that applies now.** A check applies if its phase is the current one or an earlier one. Give each one a result:
@@ -19,13 +19,14 @@ Read `references/process-map.md`. It lists 40 checks, when each one starts to ma
    - **Gap:** the pages show it is missing, late or contradictory.
    - **Ask:** the pages can't show it. A person has to say.
    - **Later:** it belongs to a later phase.
-5. **Look across pages.** The most useful gaps come from comparing pages:
+5. **Allow for what hasn't been built yet.** If there is no Requirements Matrix or Tasks table, report that once, with the skill that creates it (`map-requirements` or `build-schedule`). Don't list each missing link or estimate as its own gap.
+6. **Look across pages.** The most useful gaps come from comparing pages:
    - A requirement that relies on a team or person not listed as a stakeholder
    - A risk response or requirement test with no owner, date, milestone or task behind it
    - A forecast date that falls after something depending on it
    - A decision that contradicts a requirement, or that no page reflects
    - One person holding most of the near-term dates
-6. **Rank the gaps.** Put first whatever could soonest delay the next milestone, expose data, or block a decision.
+7. **Rank the gaps.** Put first whatever could soonest delay the next milestone, expose data, or block a decision.
 
 ## Output
 

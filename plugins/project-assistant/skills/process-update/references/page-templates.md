@@ -1,14 +1,18 @@
 # Page templates
 
-Six pages per project. Project Home is the parent; the other five sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
+Seven pages per project. Project Home is the parent; the other six sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
 
 Keep column names and order the same in every project. Dates are YYYY-MM-DD.
+
+Projects set up before version 0.5.0 have no Deliverables table, Tasks table or Requirements Matrix page, and keep links in a "Spec or Jira link" column in Requirements. That's fine. Work with what is there, and add the new parts only when `map-requirements` or `build-schedule` is used.
 
 | Prefix | Item | Page |
 |---|---|---|
 | Q | Open question | Project Home |
 | REQ | Requirement | Scope and Requirements |
+| DEL | Deliverable | Scope and Requirements |
 | M | Milestone | Schedule and Budget |
+| T | Task | Schedule and Budget |
 | B | Budget line | Schedule and Budget |
 | R | Risk | Risk Register |
 | D | Decision | Decision and Change Log |
@@ -48,11 +52,21 @@ Status: Open, Answered
 
 ### Requirements
 
-| ID | Requirement | Priority | Acceptance criteria | Status | Spec or Jira link | Source |
-|---|---|---|---|---|---|---|
+| ID | Requirement | Priority | Acceptance criteria | Status | Source |
+|---|---|---|---|---|---|
 
 Priority: Must, Should, Could
 Status: Draft, Approved, Delivered, Accepted, Dropped
+
+Links to specs and Jira go in the Requirements Matrix.
+
+### Deliverables
+
+| ID | Deliverable | Done when | Owner | Approver | Status | Source |
+|---|---|---|---|---|---|---|
+
+Owner gets it finished. Approver accepts it. Each deliverable names its own approver.
+Status: Not started, In progress, Delivered, Accepted, Dropped
 
 ---
 
@@ -64,6 +78,18 @@ Status: Draft, Approved, Delivered, Accepted, Dropped
 |---|---|---|---|---|---|---|
 
 Status: Not started, In progress, Done, Dropped
+
+### Tasks
+
+Working days: Mon to Fri. Days off: [dates, or "None given"].
+
+| ID | Task | Deliverable | Milestone | Owner | Depends on | Estimate (days) | Start | Finish | Slack | Jira link | Source |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Start, Finish and Slack come from the `build-schedule` script. Don't type over them; change the estimate or dependency and recalculate.
+Slack is how many working days a task can slip without moving the project's finish. 0 means it is on the critical path.
+Depends on: "T-001" means after it finishes. "T-001 SS" means once it starts. "+3d" adds 3 working days of waiting.
+Progress is tracked in Jira, not here.
 
 ### Budget
 
@@ -108,3 +134,16 @@ Status: Proposed, Approved, Rejected
 
 | ID | Name | Role | What they need | How to update them | Source |
 |---|---|---|---|---|---|
+
+---
+
+## 7. Requirements Matrix
+
+One row for each pair of requirement and deliverable. A requirement or deliverable can appear in several rows.
+
+| Requirement | Deliverable | Spec or Jira link | How it's tested | Test result | Accepted by | Source |
+|---|---|---|---|---|---|---|
+
+Test result: Not run, Passed, Failed
+Accepted by: the name and date, filled in only after the deliverable's approver accepts it.
+The approver and status are not repeated here. They are on the Scope and Requirements page.

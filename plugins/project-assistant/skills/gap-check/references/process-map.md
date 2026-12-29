@@ -14,7 +14,7 @@ Forty checks across seven areas. Edit them to match how your organization works.
 | 2 | Planning | The pages agree with each other on dates, scope, risks and decisions | All pages |
 | 3 | Planning | Anything bought from outside has a decision, or an open question with an owner | Decisions, Open questions, Budget |
 | 4 | Executing | Work for the next milestone is under way and has owners | Jira, Milestones |
-| 5 | Executing | Each requirement has a planned way to test it, with someone doing it | Requirements, Jira |
+| 5 | Executing | Each requirement has a planned way to test it, with someone doing it | Requirements Matrix, Jira |
 | 6 | Executing | Lessons are being written down where the next project can find them | Ask |
 | 7 | Planning | Pages were updated in the last 14 days, and Status matches the facts | Project Home, all pages |
 | 8 | Planning | Baseline changes match an approved change, and no change has sat as Proposed for over 14 days | Changes, Milestones, Budget |
@@ -24,20 +24,20 @@ Forty checks across seven areas. Edit them to match how your organization works.
 
 | # | From | What should be true | Where to look |
 |---|---|---|---|
-| 10 | Planning | It is clear who approves scope | Project Home, Ask |
+| 10 | Planning | It is clear who approves scope, and each deliverable names its approver | Project Home, Deliverables, Ask |
 | 11 | Planning | Requirements have a priority, acceptance criteria that can be tested, and a source | Requirements |
 | 12 | Planning | In scope and Out of scope both have content | Scope |
-| 13 | Planning | Each requirement links to a spec or Jira work | Requirements |
+| 13 | Planning | Each requirement has a deliverable, and each deliverable has a requirement or another recorded reason | Requirements Matrix, Deliverables |
 | 14 | Executing | Active Jira work traces back to a requirement, and none of it is out of scope | Jira, Scope |
-| 15 | Executing | Delivered requirements have been checked and accepted by the right person | Requirements |
+| 15 | Executing | Delivered items passed their test and were accepted by the approver they name | Requirements Matrix, Deliverables |
 
 ## Schedule
 
 | # | From | What should be true | Where to look |
 |---|---|---|---|
 | 16 | Planning | Someone keeps the dates current | Ask |
-| 17 | Planning | Milestones have dates, owners and a workable order | Milestones |
-| 18 | Planning | No milestone is past its forecast date without being Done, and late forecasts have a known effect | Milestones |
+| 17 | Planning | Milestones and tasks have dates, owners, estimates and a workable order | Milestones, Tasks |
+| 18 | Planning | No milestone or critical task is past its date without being done, and late forecasts have a known effect | Milestones, Tasks, Jira |
 
 ## Finance
 
@@ -70,7 +70,7 @@ An empty Budget table is fine. Mark checks 19 to 22 OK when no costs have come u
 | 31 | Planning | The people named have enough time for the work | Ask |
 | 32 | Executing | Milestones, risks and near-term tasks all have a named owner | All pages, Jira |
 | 33 | Executing | The team has what it needs, and conflicts are being handled | Ask |
-| 34 | Planning | No one person holds most of the near-term dates | Milestones, Risks, Open questions, Jira |
+| 34 | Planning | No one person holds most of the near-term dates or is booked on two tasks at once | Milestones, Tasks, Risks, Open questions, Jira |
 
 ## Risk
 

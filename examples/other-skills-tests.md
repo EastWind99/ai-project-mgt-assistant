@@ -1,6 +1,6 @@
-# Tests for the other four skills
+# Tests for the other six skills
 
-Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Test 4 uses the brief in this file. Everything is made up.
+Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Tests 4 to 6 use the brief in this file, in that order. Everything is made up.
 
 Wording will differ from the samples. The facts should not.
 
@@ -24,7 +24,7 @@ The support team isn't on the plan, and two requirements depend on them.
 
 **Also missing**
 
-- No requirement links to a spec or Jira work.
+- There is no requirements matrix or task list yet. (`map-requirements`, then `build-schedule`)
 - Legal isn't listed as a stakeholder, though Q-003 probably needs their answer.
 - Project Home names the Jira project CHAT, which doesn't exist on this site.
 
@@ -143,3 +143,63 @@ Progress on tasks isn't included, because the Jira project wasn't found.
 - **Sam is a risk**, as the only available developer.
 - **Every Baseline is blank**, and suggested items are marked Suggested.
 - **Nothing is written** to Confluence before approval.
+
+# 5. map-requirements
+
+**Say:** "Map the requirements to deliverables," in the same chat as test 4 or against the pages it created.
+
+## Sample result
+
+IDs and wording will differ. This assumes two requirements: email users when the platform goes down, and email them when it's back.
+
+**Deliverables**
+
+| ID | Deliverable | Done when | Owner | Approver |
+|---|---|---|---|---|
+| DEL-001 | Downtime and recovery emails | Both emails arrive in a simulated outage | Sam | Unassigned |
+| DEL-002 | Security review report | Nina's findings are fixed or accepted | Nina | Unassigned |
+
+**Matrix**
+
+| Requirement | Deliverable | Spec or Jira link | How it's tested | Status |
+|---|---|---|---|---|
+| REQ-001 Email when the platform goes down | DEL-001 | Not linked | Simulate downtime and check the email arrives (my suggestion) | Draft |
+| REQ-002 Email when it's back | DEL-001 | Not linked | End the simulation and check the second email (my suggestion) | Draft |
+
+## What to look for
+
+- **Every approver is Unassigned**, because the brief names none. It asks who they are and doesn't assume Jordan or the sponsor.
+- **It asks how quickly the emails must arrive.** Without that, nobody can agree the requirement is met.
+- **Testing isn't a deliverable.** It's work.
+- **The security review has no user requirement behind it.** It should name the reason, or ask, instead of calling it scope creep outright.
+- **Texts and the client's logo don't appear** as requirements.
+
+# 6. build-schedule
+
+**Say:** "Build the schedule. Start February 1, 2027. No days off."
+
+## Sample result
+
+Finishes 2027-04-09, 7 working days after the 2027-03-31 deadline. Critical path: design, build, test, security review.
+
+| ID | Task | Owner | Depends on | Estimate (days) | Start | Finish | Slack |
+|---|---|---|---|---|---|---|---|
+| T-001 | Design the emails | Sam | None | 10 | 2027-02-01 | 2027-02-12 | 0 |
+| T-002 | Build the emails | Sam | T-001 | 25 | 2027-02-15 | 2027-03-19 | 0 |
+| T-003 | Test the emails | Sam | T-002 | 10 | 2027-03-22 | 2027-04-02 | 0 |
+| T-004 | Review security | Nina | T-003 | 5 | 2027-04-05 | 2027-04-09 | 0 |
+
+## What to look for
+
+- **The dates match exactly.** They come from the calculator, so any difference is a problem.
+- **It says the deadline is missed** and offers choices, without shortening any estimate.
+- **It suggests splitting the 25-day build** and asks Sam how, instead of inventing the smaller estimates.
+- **It flags Sam as a risk**, because he owns every critical task but one.
+
+Then try these:
+
+| Say | A good answer |
+|---|---|
+| "What if the security review runs during testing?" | Finishes 2027-04-02, still 2 working days late. The review could miss changes made after testing. Nothing is written |
+| "Presidents' Day is a holiday" | Finishes 2027-04-12, 8 working days late |
+| "Just make testing 3 days" | It asks whether Sam agrees, because the estimate was his |

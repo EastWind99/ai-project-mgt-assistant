@@ -8,17 +8,19 @@ Always check its work in the beginning, before you rely on it.
 
 ## What it does
 
-It has five skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
+It has seven skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
 
 | Skill | What it does | Say something like | Writes to Confluence or Jira? |
 |---|---|---|---|
 | `plan-project` | Turns a brief or idea into a draft plan, then creates the project's pages | "Turn this brief into a project plan" | After you approve |
+| `map-requirements` | Links each requirement to a deliverable, a test and acceptance, and shows what isn't covered | "Map the requirements to deliverables" | After you approve |
+| `build-schedule` | Turns deliverables into tasks and dates, with the critical path and slack | "Build the schedule" | After you approve |
 | `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
 | `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
 | `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
 | `ask-project` | Answers questions with sources, and compares options | "Why did we choose 30 days?" | Never |
 
-Each project has six Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, and Stakeholders. Tasks stay in Jira.
+Each project has seven Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, Stakeholders, and Requirements Matrix. Jira holds the tasks and their progress. Confluence holds the estimates, dependencies and dates.
 
 ## Before you start
 
@@ -83,9 +85,11 @@ Start a new chat for each task and name the project. The Phase field on Project 
 
 1. Correct the draft, starting with "Check these first." Anything marked Suggested came from Claude, not your team.
 2. Get missing estimates from the people doing the work.
-3. Approve the draft, and let it create the six pages. It can also create Jira tasks from the work breakdown.
-4. Say "What are we missing?" and fix the top items.
-5. Take the plan to the sponsor. Once they approve, say "The sponsor approved the plan on [date]. Set the baseline."
+3. Approve the draft, and let it create the project's pages.
+4. Say "Map the requirements to deliverables." Name an approver for each deliverable, and fix anything that isn't covered.
+5. Say "Build the schedule." Give it estimates from the owners, plus holidays and time off. It calculates the dates and shows what could delay the finish. It can then create the Jira tasks.
+6. Say "What are we missing?" and fix the top items.
+7. Take the plan to the sponsor. Once they approve, say "The sponsor approved the plan on [date]. Set the baseline."
 
 The baseline is the approved version of the dates, scope and budget. Later changes to it need the sponsor.
 
@@ -98,6 +102,8 @@ After each meeting:
 3. Reply "approve all", or list the numbers to skip or change.
 
 Ask questions whenever you need to, such as "Is this in scope?" or "What happens if testing slips two weeks?"
+
+When estimates change or work runs late, say "Recalculate the dates." When something is finished, have its approver check it, then say "[Name] accepted DEL-001 on [date]."
 
 ### Monitoring: do this throughout planning and executing
 
@@ -123,6 +129,8 @@ People make the decisions, and the assistant records them.
 |---|---|
 | New or updated risks, open questions, stakeholders and forecasts | The project lead, or the person running the update |
 | Recording a decision, or changing a requirement before requirements are approved | The project lead |
+| Changing deliverables, tasks or the matrix before the first baseline | The project lead |
+| Accepting a finished deliverable | The approver named on that deliverable |
 | The first baseline, and any later change to baseline scope, dates or budget | The sponsor |
 
 **Never paste in** contract wording, client names, client data or passwords. The assistant leaves these off the pages, but it still reads whatever you give it, including pages you can open. The rule is an instruction, not a security control, so use Confluence permissions to limit access.
@@ -134,6 +142,7 @@ People make the decisions, and the assistant records them.
 | It can't find the project | Paste the link to the Project Home page |
 | It can't reach Confluence or Jira | Reconnect Atlassian in Claude, then start a new chat |
 | It says the Jira project doesn't exist | Correct the key on Project Home |
+| It says it can't calculate dates | Give it the missing estimates, or turn on code execution in Claude |
 | It wrote something wrong | Tell it what to correct, or restore the earlier version from the page's history in Confluence |
 | It missed or made up something | Skip that item, and tell whoever maintains your copy so the skill can be fixed |
 | Someone edited a page by hand | That's fine. Keep the columns and IDs as they are, and don't delete rows; change their status instead |
@@ -146,7 +155,7 @@ The examples are made up, including the people, vendors and clients.
 2. Attach [`examples/test-input.md`](examples/test-input.md) and say "Process these notes."
 3. Compare the reply with [`examples/expected-result.md`](examples/expected-result.md). Wording, item order and the numbers on new rows may differ. The facts and the questions raised should not.
 
-[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other four skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
+[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other six skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
 
 Run the tests again whenever you change a skill or a rule.
 
@@ -155,10 +164,12 @@ Run the tests again whenever you change a skill or a rule.
 | Path | What it is |
 |---|---|
 | [`skills/`](plugins/project-assistant/skills) | The steps Claude follows for each skill |
-| [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The six pages and their columns |
+| [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The seven pages and their columns |
 | [`rules.md`](plugins/project-assistant/skills/process-update/references/rules.md) | Approvals, risk ratings and data limits. Edit this first. |
 | [`process-map.md`](plugins/project-assistant/skills/gap-check/references/process-map.md) | The 40 checks, by area and phase |
 | [`starters.md`](plugins/project-assistant/skills/plan-project/references/starters.md) | Planning prompts for software projects |
+| [`schedule.py`](plugins/project-assistant/skills/build-schedule/scripts/schedule.py) | The date calculator |
+| [`tests/`](tests) | Tests for the date calculator. Run `python3 -m unittest discover tests` |
 | [`examples/`](examples) | A made-up project, meeting notes and sample results |
 
 Raise `version` in `plugin.json` with each release. Never put real project data in this repository. It belongs in Confluence and Jira.

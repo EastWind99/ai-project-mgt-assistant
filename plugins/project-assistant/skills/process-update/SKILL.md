@@ -5,7 +5,7 @@ description: Turns meeting notes, emails or typed updates into proposed changes 
 
 # Process a project update
 
-Turn messy input into a short list of proposed changes, get approval, then update the project's six Confluence pages. Jira holds tasks. Confluence holds everything else.
+Turn messy input into a short list of proposed changes, get approval, then update the project's Confluence pages. Jira holds tasks and their progress. Confluence holds everything else.
 
 Read `references/page-templates.md` for the pages, columns and allowed values. Read `references/rules.md` before proposing anything: it covers approvals, risk ratings and data that must stay out.
 
@@ -14,7 +14,7 @@ Read `references/page-templates.md` for the pages, columns and allowed values. R
 ### 1. Find the project
 
 - Identify the project from the request or the notes. If more than one fits, ask.
-- Find its Project Home page in Confluence and the five pages under it. Read all six.
+- Find its Project Home page in Confluence and the pages under it. Read all of them.
 - **No pages yet:** offer to create them from the templates. Confirm the space, parent page and project name first. Then treat the user's input as the first update.
 - **No Confluence connection:** ask the user to paste the current pages. Do the same work, and return the changed tables for them to paste back. Say clearly that nothing was written to Confluence.
 
@@ -28,7 +28,10 @@ Read the whole input before sorting it. For each item, keep the words that suppo
 | A choice that was made, by someone able to make it | Decision and Change Log, Decisions |
 | A request to change agreed scope, dates or budget | Decision and Change Log, Changes |
 | A need that fits the agreed scope | Scope and Requirements |
-| A new expected date | Schedule and Budget, Forecast date column |
+| A new expected date | Schedule and Budget, Forecast date column. If there is a Tasks table, see "Dates" below |
+| A new estimate, or a task that depends on another | Schedule and Budget, Tasks table |
+| Something finished for someone to receive | Scope and Requirements, Deliverables |
+| A test result, or an approver accepting a deliverable | Requirements Matrix |
 | A cost or quote | Schedule and Budget, Budget table (see "Costs" below) |
 | Work for someone to do | Jira task |
 | Something nobody could answer | Project Home, Open questions |
@@ -40,6 +43,10 @@ Common mistakes to avoid:
 - A request for something listed as out of scope is a change, not a requirement, whoever asks.
 - A worry that is already in the register is not a new risk.
 - Do not fill gaps. If no owner, date or cost was given, write `Unassigned` or `Not given`.
+
+#### Dates
+
+If the project has a Tasks table and the news changes an estimate, a dependency or a start date, load `build-schedule` and recalculate. Show every date that moves in the proposal, not only the one mentioned. If you can't recalculate, record the news as an open question instead of typing over a calculated date.
 
 #### Costs
 
@@ -57,7 +64,7 @@ Label every item:
 - **No change:** already recorded. Do not propose it.
 - **Conflict:** it contradicts a page, or people in the notes disagree. Do not pick a side. Ask.
 
-Then check knock-on effects. Does a new date fall after something that depends on it? Does a changed requirement or decision clash with another requirement? Where a budget was approved, does a new cost push the total over it? Raise these even if nobody in the notes did.
+Then check knock-on effects. Does a new date fall after something that depends on it? Does a changed requirement or decision clash with another requirement? If there is a Requirements Matrix, which deliverables and tests does a changed requirement affect? Where a budget was approved, does a new cost push the total over it? Raise these even if nobody in the notes did.
 
 ### 4. Show the proposal and stop
 
