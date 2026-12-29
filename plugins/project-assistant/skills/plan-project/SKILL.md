@@ -78,6 +78,7 @@ Then offer the next steps, in this order:
 1. `map-requirements`, to link every requirement to a deliverable and a test
 2. `estimate-work`, to work out how long each piece takes, if estimates are missing or rough
 3. `build-schedule`, to turn the deliverables into tasks and dates, and into Jira tasks if wanted
+4. `plan-engagement`, if the project needs support from people outside the team
 
 ### 7. Set the baseline later
 

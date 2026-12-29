@@ -56,10 +56,10 @@ An empty Budget table is fine. Mark checks 19 to 22 OK when no costs have come u
 |---|---|---|---|
 | 23 | Initiating | Everyone the project relies on or affects is listed, including teams named in requirements | Stakeholders, Requirements |
 | 24 | Planning | Each one has a stated need | Stakeholders |
-| 25 | Planning | Each one has a way of being kept up to date | Stakeholders |
-| 26 | Executing | People with concerns are being heard and answered | Ask |
+| 25 | Planning | Each one has a way of being kept up to date, with someone sending it | Stakeholders, Communications |
+| 26 | Executing | People with concerns are being heard and answered, and follow-ups are done | Engagement Plan, Ask |
 | 27 | Executing | Updates are going out as planned | Ask |
-| 28 | Executing | Support for the project is holding, especially from the sponsor | Ask |
+| 28 | Executing | Support for the project is holding, especially from the sponsor | Engagement Plan, Ask |
 | 29 | Executing | The updates are useful to the people getting them | Ask |
 
 ## Resources

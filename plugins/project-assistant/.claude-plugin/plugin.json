@@ -1,8 +1,8 @@
 {
   "name": "project-assistant",
   "displayName": "AI Project Management Assistant",
-  "version": "0.6.0",
-  "description": "Plans projects, maps requirements to deliverables, estimates work, builds schedules, keeps Confluence pages current from meeting notes, finds gaps, writes status reports and answers questions.",
+  "version": "0.7.0",
+  "description": "Plans projects, maps requirements to deliverables, estimates work, builds schedules, keeps Confluence pages current from meeting notes, plans stakeholder engagement and communication, finds gaps, writes status reports and answers questions.",
   "author": {
     "name": "EastWind99"
   }
