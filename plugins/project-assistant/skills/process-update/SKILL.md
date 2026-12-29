@@ -37,7 +37,7 @@ Read the whole input before sorting it. For each item, keep the words that suppo
 | Work for someone to do | Jira task |
 | Something nobody could answer | Project Home, Open questions |
 | A new person or group with an interest | Stakeholders |
-| How a stakeholder reacted, or what they said they care about | Engagement Plan, if there is a restricted one. See "Views about people" in the rules |
+| How a stakeholder reacted, or what they said they care about | Engagement Plan, if there is one. See "Views about people" in the rules |
 
 Common mistakes to avoid:
 

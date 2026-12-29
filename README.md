@@ -17,7 +17,7 @@ It has ten skills. You don't need to remember their names; ask in plain words an
 | `estimate-work` | Estimates tasks from people's judgment and past work, using the techniques below | "Estimate these tasks" | After you approve |
 | `build-schedule` | Turns deliverables into tasks and dates, with the critical path and slack | "Build the schedule" | After you approve |
 | `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
-| `plan-engagement` | Works out where stakeholders stand, what you need from each, and how to get there | "Build a stakeholder engagement plan" | After you approve, on a restricted page |
+| `plan-engagement` | Works out where stakeholders stand, what you need from each, and how to get there | "Build a stakeholder engagement plan" | After you approve |
 | `plan-communication` | Prepares next steps, agendas, outcomes, talking points and a communications plan | "What are my next steps to engage [person]?" | After you approve |
 | `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
 | `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
@@ -25,7 +25,7 @@ It has ten skills. You don't need to remember their names; ask in plain words an
 
 Each project has seven Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, Stakeholders, and Requirements Matrix. Jira holds the tasks and their progress. Confluence holds the estimates, dependencies and dates.
 
-Two more pages are optional. The Engagement Plan is private to the people you choose. The Estimation Baseline is shared by all projects. It holds past work, so new estimates can be based on what similar work really took.
+Two more pages are optional. The Engagement Plan covers how you work with each stakeholder. The Estimation Baseline is shared by all projects. It holds past work, so new estimates can be based on what similar work really took.
 
 ## Before you start
 
@@ -168,7 +168,7 @@ If two techniques disagree by more than 25%, it asks you to find out why and cho
 
 It uses what's live on the project, such as decisions waiting on that person, so the pages need to be current. Afterward, tell it how the conversation went and it will propose the updates.
 
-**Keep the Engagement Plan page private.** Limit who can open it in Confluence before anything is written there. Notes about where people stand stay off every other page, and the assistant records what people said or did, not opinions about them. Even so, write as if they will read it one day.
+**You decide who can see the Engagement Plan page.** It starts with the same access as the project's other pages. If it's sensitive, change its permissions in Confluence. Notes about where people stand stay off the other pages, and the assistant records what people said or did, not opinions about them.
 
 ## Approvals and data rules
 
