@@ -38,12 +38,12 @@ Everything here is made up, including the people, vendors, costs and client.
 
 ### Requirements
 
-| ID | Requirement | Priority | Acceptance criteria | Status | Spec or Jira link | Source |
-|---|---|---|---|---|---|---|
-| REQ-001 | Answer questions using help articles and link to the article used | Must | At least 45 of 50 test questions answered correctly with the right link | Draft | | Kickoff, 2027-01-11 |
-| REQ-002 | Only use content the user is allowed to see | Must | Test users with limited roles never receive restricted content | Draft | | Kickoff, 2027-01-11 |
-| REQ-003 | Hand off to support when the chatbot can't answer | Must | A support ticket is created with the conversation attached | Draft | | Kickoff, 2027-01-11 |
-| REQ-004 | Keep conversation logs for 90 days | Should | Logs older than 90 days are deleted automatically | Draft | | Kickoff, 2027-01-11 |
+| ID | Requirement | Priority | Acceptance criteria | Status | Source |
+|---|---|---|---|---|---|
+| REQ-001 | Answer questions using help articles and link to the article used | Must | At least 45 of 50 test questions answered correctly with the right link | Draft | Kickoff, 2027-01-11 |
+| REQ-002 | Only use content the user is allowed to see | Must | Test users with limited roles never receive restricted content | Draft | Kickoff, 2027-01-11 |
+| REQ-003 | Hand off to support when the chatbot can't answer | Must | A support ticket is created with the conversation attached | Draft | Kickoff, 2027-01-11 |
+| REQ-004 | Keep conversation logs for 90 days | Should | Logs older than 90 days are deleted automatically | Draft | Kickoff, 2027-01-11 |
 
 ## AI Chatbot: Schedule and Budget
 

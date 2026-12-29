@@ -77,9 +77,9 @@ Only changed rows are shown. Every other row stays as it was.
 
 ### Requirements
 
-| ID | Requirement | Priority | Acceptance criteria | Status | Spec or Jira link | Source |
-|---|---|---|---|---|---|---|
-| REQ-004 | Keep conversation logs for 30 days | Should | Logs older than 30 days are deleted automatically | Draft | | Kickoff, 2027-01-11; Weekly sync, 2027-01-20 (D-002) |
+| ID | Requirement | Priority | Acceptance criteria | Status | Source |
+|---|---|---|---|---|---|
+| REQ-004 | Keep conversation logs for 30 days | Should | Logs older than 30 days are deleted automatically | Draft | Kickoff, 2027-01-11; Weekly sync, 2027-01-20 (D-002) |
 
 ## AI Chatbot: Schedule and Budget
 

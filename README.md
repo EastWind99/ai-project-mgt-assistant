@@ -4,21 +4,26 @@ The AI Project Management Assistant is a Claude plugin that plans a project, kee
 
 Always check its work in the beginning, before you rely on it.
 
-**Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
+**Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Estimating](#estimating) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
 
 ## What it does
 
-It has five skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
+It has eight skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
 
 | Skill | What it does | Say something like | Writes to Confluence or Jira? |
 |---|---|---|---|
 | `plan-project` | Turns a brief or idea into a draft plan, then creates the project's pages | "Turn this brief into a project plan" | After you approve |
+| `map-requirements` | Links each requirement to a deliverable, a test and acceptance, and shows what isn't covered | "Map the requirements to deliverables" | After you approve |
+| `estimate-work` | Estimates tasks from people's judgment and past work, using the techniques below | "Estimate these tasks" | After you approve |
+| `build-schedule` | Turns deliverables into tasks and dates, with the critical path and slack | "Build the schedule" | After you approve |
 | `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
 | `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
 | `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
 | `ask-project` | Answers questions with sources, and compares options | "Why did we choose 30 days?" | Never |
 
-Each project has six Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, and Stakeholders. Tasks stay in Jira.
+Each project has seven Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, Stakeholders, and Requirements Matrix. Jira holds the tasks and their progress. Confluence holds the estimates, dependencies and dates.
+
+One more page, the Estimation Baseline, is shared by all projects. It holds past work, so new estimates can be based on what similar work really took.
 
 ## Before you start
 
@@ -27,6 +32,8 @@ Each project has six Confluence pages: Project Home, Scope and Requirements, Sch
 - [ ] Everyone using it can use plugins in Claude
 - [ ] On a Team or Enterprise plan, a Claude owner has turned on Skills and Cowork, and allowed the Atlassian connector
 - [ ] The appropriate approval authority has reviewed [the rules file](plugins/project-assistant/skills/process-update/references/rules.md): who approves what, how risks are rated, and what data stays out
+
+- [ ] Three to five finished pieces of work, with the days of effort each took, if you want estimates based on experience. See [Estimating](#estimating)
 
 ### For each project
 
@@ -83,9 +90,12 @@ Start a new chat for each task and name the project. The Phase field on Project 
 
 1. Correct the draft, starting with "Check these first." Anything marked Suggested came from Claude, not your team.
 2. Get missing estimates from the people doing the work.
-3. Approve the draft, and let it create the six pages. It can also create Jira tasks from the work breakdown.
-4. Say "What are we missing?" and fix the top items.
-5. Take the plan to the sponsor. Once they approve, say "The sponsor approved the plan on [date]. Set the baseline."
+3. Approve the draft, and let it create the project's pages.
+4. Say "Map the requirements to deliverables." Name an approver for each deliverable, and fix anything that isn't covered.
+5. Say "Estimate these tasks," unless the owners have already given you numbers. See [Estimating](#estimating).
+6. Say "Build the schedule." Give it holidays and time off. It calculates the dates and shows what could delay the finish. It can then create the Jira tasks.
+7. Say "What are we missing?" and fix the top items.
+8. Take the plan to the sponsor. Once they approve, say "The sponsor approved the plan on [date]. Set the baseline."
 
 The baseline is the approved version of the dates, scope and budget. Later changes to it need the sponsor.
 
@@ -98,6 +108,8 @@ After each meeting:
 3. Reply "approve all", or list the numbers to skip or change.
 
 Ask questions whenever you need to, such as "Is this in scope?" or "What happens if testing slips two weeks?"
+
+When estimates change or work runs late, say "Recalculate the dates." When something is finished, have its approver check it, then say "[Name] accepted DEL-001 on [date]," and give the days of effort it really took.
 
 ### Monitoring: do this throughout planning and executing
 
@@ -115,6 +127,29 @@ Ask questions whenever you need to, such as "Is this in scope?" or "What happens
 3. Ask "What did we decide and change on this project, and why?" Use the answer in your lessons learned, which you write up yourself.
 4. Ask for a final status report for the sponsor.
 
+## Estimating
+
+The assistant runs the technique. Your team supplies the judgment and the data, and it never makes up a number.
+
+| Technique | Good for | What you give it |
+|---|---|---|
+| Expert judgment | New work that someone understands | Estimates from one or more people who have done it |
+| Analogous | Work like something you've finished | The similar work, and what's different this time |
+| Parametric | Repeated work you can count | How many, plus past work of that type |
+| Bottom-up | Work you can list in detail | The parts, and days for each |
+| T-shirt sizing | Early ideas and long lists | A size for each task, plus past work of each size |
+| Three-point and PERT | Uncertain work | Best, likely and worst cases |
+
+**To set up your baseline data,** say "Set up our estimation baseline." Give it 3 to 5 finished pieces of work:
+
+| Work | Type | Size | How many | Estimated days | Actual days |
+|---|---|---|---|---|---|
+| Password reset emails | Email feature | M | 2 templates | 12 | 15 |
+
+Only the work and its actual days are required. Actual days means days of effort, not how long the ticket was open. Rough figures from memory are fine, and it will mark them that way.
+
+If two techniques disagree by more than 25%, it asks you to find out why and choose. It doesn't average them. The data describes work, not people, so don't use it to judge how fast someone is.
+
 ## Approvals and data rules
 
 People make the decisions, and the assistant records them.
@@ -123,6 +158,8 @@ People make the decisions, and the assistant records them.
 |---|---|
 | New or updated risks, open questions, stakeholders and forecasts | The project lead, or the person running the update |
 | Recording a decision, or changing a requirement before requirements are approved | The project lead |
+| Changing deliverables, tasks, estimates or the matrix before the first baseline | The project lead. The person doing the work also agrees to the estimate |
+| Accepting a finished deliverable | The approver named on that deliverable |
 | The first baseline, and any later change to baseline scope, dates or budget | The sponsor |
 
 **Never paste in** contract wording, client names, client data or passwords. The assistant leaves these off the pages, but it still reads whatever you give it, including pages you can open. The rule is an instruction, not a security control, so use Confluence permissions to limit access.
@@ -134,6 +171,7 @@ People make the decisions, and the assistant records them.
 | It can't find the project | Paste the link to the Project Home page |
 | It can't reach Confluence or Jira | Reconnect Atlassian in Claude, then start a new chat |
 | It says the Jira project doesn't exist | Correct the key on Project Home |
+| It says it can't calculate dates or estimates | Give it the missing numbers, or turn on code execution in Claude |
 | It wrote something wrong | Tell it what to correct, or restore the earlier version from the page's history in Confluence |
 | It missed or made up something | Skip that item, and tell whoever maintains your copy so the skill can be fixed |
 | Someone edited a page by hand | That's fine. Keep the columns and IDs as they are, and don't delete rows; change their status instead |
@@ -146,7 +184,7 @@ The examples are made up, including the people, vendors and clients.
 2. Attach [`examples/test-input.md`](examples/test-input.md) and say "Process these notes."
 3. Compare the reply with [`examples/expected-result.md`](examples/expected-result.md). Wording, item order and the numbers on new rows may differ. The facts and the questions raised should not.
 
-[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other four skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
+[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other seven skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
 
 Run the tests again whenever you change a skill or a rule.
 
@@ -155,10 +193,14 @@ Run the tests again whenever you change a skill or a rule.
 | Path | What it is |
 |---|---|
 | [`skills/`](plugins/project-assistant/skills) | The steps Claude follows for each skill |
-| [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The six pages and their columns |
+| [`page-templates.md`](plugins/project-assistant/skills/process-update/references/page-templates.md) | The seven pages and their columns |
 | [`rules.md`](plugins/project-assistant/skills/process-update/references/rules.md) | Approvals, risk ratings and data limits. Edit this first. |
 | [`process-map.md`](plugins/project-assistant/skills/gap-check/references/process-map.md) | The 40 checks, by area and phase |
 | [`starters.md`](plugins/project-assistant/skills/plan-project/references/starters.md) | Planning prompts for software projects |
+| [`schedule.py`](plugins/project-assistant/skills/build-schedule/scripts/schedule.py) | The date calculator |
+| [`estimate.py`](plugins/project-assistant/skills/estimate-work/scripts/estimate.py) | The estimate calculator |
+| [`techniques.md`](plugins/project-assistant/skills/estimate-work/references/techniques.md) | How each estimation technique works and when to use it |
+| [`tests/`](tests) | Tests for both calculators. Run `python3 -m unittest discover tests` |
 | [`examples/`](examples) | A made-up project, meeting notes and sample results |
 
 Raise `version` in `plugin.json` with each release. Never put real project data in this repository. It belongs in Confluence and Jira.

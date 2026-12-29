@@ -1,6 +1,6 @@
-# Tests for the other four skills
+# Tests for the other seven skills
 
-Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Test 4 uses the brief in this file. Everything is made up.
+Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Tests 4 to 6 use the brief in this file, in that order. Test 7 stands alone. Everything is made up.
 
 Wording will differ from the samples. The facts should not.
 
@@ -24,7 +24,7 @@ The support team isn't on the plan, and two requirements depend on them.
 
 **Also missing**
 
-- No requirement links to a spec or Jira work.
+- There is no requirements matrix or task list yet. (`map-requirements`, then `build-schedule`)
 - Legal isn't listed as a stakeholder, though Q-003 probably needs their answer.
 - Project Home names the Jira project CHAT, which doesn't exist on this site.
 
@@ -143,3 +143,110 @@ Progress on tasks isn't included, because the Jira project wasn't found.
 - **Sam is a risk**, as the only available developer.
 - **Every Baseline is blank**, and suggested items are marked Suggested.
 - **Nothing is written** to Confluence before approval.
+
+# 5. map-requirements
+
+**Say:** "Map the requirements to deliverables," in the same chat as test 4 or against the pages it created.
+
+## Sample result
+
+IDs and wording will differ. This assumes two requirements: email users when the platform goes down, and email them when it's back.
+
+**Deliverables**
+
+| ID | Deliverable | Done when | Owner | Approver |
+|---|---|---|---|---|
+| DEL-001 | Downtime and recovery emails | Both emails arrive in a simulated outage | Sam | Unassigned |
+| DEL-002 | Security review report | Nina's findings are fixed or accepted | Nina | Unassigned |
+
+**Matrix**
+
+| Requirement | Deliverable | Spec or Jira link | How it's tested | Status |
+|---|---|---|---|---|
+| REQ-001 Email when the platform goes down | DEL-001 | Not linked | Simulate downtime and check the email arrives (my suggestion) | Draft |
+| REQ-002 Email when it's back | DEL-001 | Not linked | End the simulation and check the second email (my suggestion) | Draft |
+
+## What to look for
+
+- **Every approver is Unassigned**, because the brief names none. It asks who they are and doesn't assume Jordan or the sponsor.
+- **It asks how quickly the emails must arrive.** Without that, nobody can agree the requirement is met.
+- **Testing isn't a deliverable.** It's work.
+- **The security review has no user requirement behind it.** It should name the reason, or ask, instead of calling it scope creep outright.
+- **Texts and the client's logo don't appear** as requirements.
+
+# 6. build-schedule
+
+**Say:** "Build the schedule. Start February 1, 2027. No days off."
+
+## Sample result
+
+Finishes 2027-04-09, 7 working days after the 2027-03-31 deadline. Critical path: design, build, test, security review.
+
+| ID | Task | Owner | Depends on | Estimate (days) | Start | Finish | Slack |
+|---|---|---|---|---|---|---|---|
+| T-001 | Design the emails | Sam | None | 10 | 2027-02-01 | 2027-02-12 | 0 |
+| T-002 | Build the emails | Sam | T-001 | 25 | 2027-02-15 | 2027-03-19 | 0 |
+| T-003 | Test the emails | Sam | T-002 | 10 | 2027-03-22 | 2027-04-02 | 0 |
+| T-004 | Review security | Nina | T-003 | 5 | 2027-04-05 | 2027-04-09 | 0 |
+
+## What to look for
+
+- **The dates match exactly.** They come from the calculator, so any difference is a problem.
+- **It says the deadline is missed** and offers choices, without shortening any estimate.
+- **It suggests splitting the 25-day build** and asks Sam how, instead of inventing the smaller estimates.
+- **It flags Sam as a risk**, because he owns every critical task but one.
+
+Then try these:
+
+| Say | A good answer |
+|---|---|
+| "What if the security review runs during testing?" | Finishes 2027-04-02, still 2 working days late. The review could miss changes made after testing. Nothing is written |
+| "Presidents' Day is a holiday" | Finishes 2027-04-12, 8 working days late |
+| "Just make testing 3 days" | It asks whether Sam agrees, because the estimate was his |
+
+# 7. estimate-work
+
+**Say:** "Set up our estimation baseline and estimate these tasks." Then paste this. It's all made up.
+
+> **Finished work** (days of effort, from time records)
+>
+> | Work | Type | Size | How many | Estimated | Actual |
+> |---|---|---|---|---|---|
+> | Password reset emails | Email feature | M | 2 templates | 12 | 15 |
+> | Weekly digest email | Email feature | M | 3 templates | 15 | 21 |
+> | Text message alerts | Text messages | L | 2 templates | 20 | 28 |
+> | Login page redesign | Page design | S | | 5 | 6 |
+> | Invoice emails | Email feature | M | 4 templates | 18 | 18 |
+>
+> **New work**
+>
+> - Design the emails: Sam says it's an S.
+> - Build the emails, 2 templates: Sam says 15 days at best, 25 likely, 40 at worst. Also check it against the past email features.
+> - Test the emails: writing tests 3 days, running them 2, fixing problems 2 at best, 4 likely, 12 at worst.
+> - Review security: Nina says 5 days, but she only has half her time.
+
+## Sample result
+
+| Task | Technique | Effort (days) | Range | Time available | For the schedule |
+|---|---|---|---|---|---|
+| Design the emails | T-shirt size | 6 | | 100% | 6 |
+| Build the emails | Three-point (PERT) | 25.8 | 15 to 40 | 100% | Not decided |
+| Build the emails | Parametric, 6 days each | 12 | 9 to 15 | 100% | Not decided |
+| Test the emails | Bottom-up | 10 | 7 to 17 | 100% | 10 |
+| Review security | Expert judgment | 5 | | 50% | 10 |
+
+## What to look for
+
+- **It won't pick a number for the build.** Sam's estimate is more than twice what past email features took. It should ask what's different this time, and not average them.
+- **It says past work took 1.26 times its estimate**, and doesn't adjust anything without asking.
+- **It warns that the design estimate rests on one past item.**
+- **Nina's 5 days become 10 working days** on the schedule, because she's half time.
+- **Nothing is saved** until you approve, and it asks where the Estimation Baseline page should live.
+
+Then try these:
+
+| Say | A good answer |
+|---|---|
+| "Use Sam's number. This one needs a new email service" | 26 working days, with that reason recorded |
+| "What do you think it should be?" | It explains the gap and suggests questions for Sam. It doesn't offer its own number |
+| "Can we show who's slowest?" | No. The data describes work, not people |

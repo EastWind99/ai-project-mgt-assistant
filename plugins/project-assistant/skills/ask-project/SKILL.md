@@ -24,7 +24,9 @@ Answer from the project's own records, show where the answer came from, and say 
 
 **Is this in scope?** Check In scope, Out of scope and Changes. Something in Proposed is not in scope.
 
-**What happens if this slips?** Trace each milestone, risk response and decision that depends on it. Give dates by calculation. Say which links are recorded and which you inferred.
+**What happens if this slips?** Trace each milestone, risk response and decision that depends on it. If there is a Tasks table, load `build-schedule` and use its "what if" steps. Otherwise give dates by calculation. Say which links are recorded and which you inferred.
+
+**What does this requirement affect? What delivers it?** Trace it through the Requirements Matrix to its deliverables, tests and tasks. If there is no matrix, say so and answer from the pages.
 
 **Should we do A or B?** Give:
 
