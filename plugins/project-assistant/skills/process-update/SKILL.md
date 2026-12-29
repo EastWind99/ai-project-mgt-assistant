@@ -29,7 +29,8 @@ Read the whole input before sorting it. For each item, keep the words that suppo
 | A request to change agreed scope, dates or budget | Decision and Change Log, Changes |
 | A need that fits the agreed scope | Scope and Requirements |
 | A new expected date | Schedule and Budget, Forecast date column. If there is a Tasks table, see "Dates" below |
-| A new estimate, or a task that depends on another | Schedule and Budget, Tasks table |
+| A new estimate, or a task that depends on another | Schedule and Budget, Tasks table. Load `estimate-work` if the number needs working out |
+| How many days a finished task really took | Estimation Baseline, Past work |
 | Something finished for someone to receive | Scope and Requirements, Deliverables |
 | A test result, or an approver accepting a deliverable | Requirements Matrix |
 | A cost or quote | Schedule and Budget, Budget table (see "Costs" below) |

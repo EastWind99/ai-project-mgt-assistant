@@ -4,7 +4,7 @@ Seven pages per project. Project Home is the parent; the other six sit under it.
 
 Keep column names and order the same in every project. Dates are YYYY-MM-DD.
 
-Projects set up before version 0.5.0 have no Deliverables table, Tasks table or Requirements Matrix page, and keep links in a "Spec or Jira link" column in Requirements. That's fine. Work with what is there, and add the new parts only when `map-requirements` or `build-schedule` is used.
+Projects set up before version 0.6.0 may have no Deliverables, Tasks or Basis of Estimates table and no Requirements Matrix page, and may keep links in a "Spec or Jira link" column in Requirements. That's fine. Work with what is there, and add the new parts only when `map-requirements`, `estimate-work` or `build-schedule` is used.
 
 | Prefix | Item | Page |
 |---|---|---|
@@ -18,6 +18,7 @@ Projects set up before version 0.5.0 have no Deliverables table, Tasks table or 
 | D | Decision | Decision and Change Log |
 | C | Change | Decision and Change Log |
 | S | Stakeholder | Stakeholders |
+| H | Past work | Estimation Baseline (shared by all projects) |
 
 IDs have three digits: R-001, R-002.
 
@@ -90,6 +91,18 @@ Start, Finish and Slack come from the `build-schedule` script. Don't type over t
 Slack is how many working days a task can slip without moving the project's finish. 0 means it is on the critical path.
 Depends on: "T-001" means after it finishes. "T-001 SS" means once it starts. "+3d" adds 3 working days of waiting.
 Progress is tracked in Jira, not here.
+Estimate is the "for the schedule" number from `estimate-work`, or the number the owner gave.
+
+### Basis of Estimates
+
+One row per task. Optional, but needed to explain or revisit a number later.
+
+| Task | Technique | Inputs | Effort (days) | Range | Time available | Estimated by | Date | Why this one |
+|---|---|---|---|---|---|---|---|---|
+
+Technique: Expert judgment, Analogous, Parametric, Bottom-up, T-shirt size, Three-point
+Effort is working days for one person on it full time. Time available is the share of their time this work gets.
+Why this one: fill in when techniques disagreed, or when a number was adjusted.
 
 ### Budget
 
@@ -147,3 +160,29 @@ One row for each pair of requirement and deliverable. A requirement or deliverab
 Test result: Not run, Passed, Failed
 Accepted by: the name and date, filled in only after the deliverable's approver accepts it.
 The approver and status are not repeated here. They are on the Scope and Requirements page.
+
+---
+
+## Shared page: Estimation Baseline
+
+One page for all projects, not one per project. Ask where it should live, and who may see it, before creating it.
+
+### Past work
+
+| ID | Work | Type | Size | Quantity | Unit | Estimated (days) | Actual (days) | What affected it | Source |
+|---|---|---|---|---|---|---|---|---|---|
+
+Actual is working days of effort, not how long the ticket was open. Estimated, Size, Quantity and Unit can be blank.
+Source: "Time records", "Owner's count" or "From memory", with the date.
+Leave out client names, contract details and people's names.
+
+### Size guide
+
+| Size | Means | Reference work |
+|---|---|---|
+| S | Small and well understood | |
+| M | A normal piece of work | |
+| L | Large, or has unknowns | |
+| XL | Too big to estimate. Split it | |
+
+Reference work is an H ID that everyone remembers. Days for each size are calculated from Past work, not typed here.

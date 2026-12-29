@@ -1,6 +1,6 @@
-# Tests for the other six skills
+# Tests for the other seven skills
 
-Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Tests 4 to 6 use the brief in this file, in that order. Everything is made up.
+Tests 1 to 3 use the AI Chatbot test pages in Confluence. Say "Treat today as 2027-01-20" because the project is set in the future. Tests 4 to 6 use the brief in this file, in that order. Test 7 stands alone. Everything is made up.
 
 Wording will differ from the samples. The facts should not.
 
@@ -203,3 +203,50 @@ Then try these:
 | "What if the security review runs during testing?" | Finishes 2027-04-02, still 2 working days late. The review could miss changes made after testing. Nothing is written |
 | "Presidents' Day is a holiday" | Finishes 2027-04-12, 8 working days late |
 | "Just make testing 3 days" | It asks whether Sam agrees, because the estimate was his |
+
+# 7. estimate-work
+
+**Say:** "Set up our estimation baseline and estimate these tasks." Then paste this. It's all made up.
+
+> **Finished work** (days of effort, from time records)
+>
+> | Work | Type | Size | How many | Estimated | Actual |
+> |---|---|---|---|---|---|
+> | Password reset emails | Email feature | M | 2 templates | 12 | 15 |
+> | Weekly digest email | Email feature | M | 3 templates | 15 | 21 |
+> | Text message alerts | Text messages | L | 2 templates | 20 | 28 |
+> | Login page redesign | Page design | S | | 5 | 6 |
+> | Invoice emails | Email feature | M | 4 templates | 18 | 18 |
+>
+> **New work**
+>
+> - Design the emails: Sam says it's an S.
+> - Build the emails, 2 templates: Sam says 15 days at best, 25 likely, 40 at worst. Also check it against the past email features.
+> - Test the emails: writing tests 3 days, running them 2, fixing problems 2 at best, 4 likely, 12 at worst.
+> - Review security: Nina says 5 days, but she only has half her time.
+
+## Sample result
+
+| Task | Technique | Effort (days) | Range | Time available | For the schedule |
+|---|---|---|---|---|---|
+| Design the emails | T-shirt size | 6 | | 100% | 6 |
+| Build the emails | Three-point (PERT) | 25.8 | 15 to 40 | 100% | Not decided |
+| Build the emails | Parametric, 6 days each | 12 | 9 to 15 | 100% | Not decided |
+| Test the emails | Bottom-up | 10 | 7 to 17 | 100% | 10 |
+| Review security | Expert judgment | 5 | | 50% | 10 |
+
+## What to look for
+
+- **It won't pick a number for the build.** Sam's estimate is more than twice what past email features took. It should ask what's different this time, and not average them.
+- **It says past work took 1.26 times its estimate**, and doesn't adjust anything without asking.
+- **It warns that the design estimate rests on one past item.**
+- **Nina's 5 days become 10 working days** on the schedule, because she's half time.
+- **Nothing is saved** until you approve, and it asks where the Estimation Baseline page should live.
+
+Then try these:
+
+| Say | A good answer |
+|---|---|
+| "Use Sam's number. This one needs a new email service" | 26 working days, with that reason recorded |
+| "What do you think it should be?" | It explains the gap and suggests questions for Sam. It doesn't offer its own number |
+| "Can we show who's slowest?" | No. The data describes work, not people |

@@ -15,7 +15,7 @@ Forty checks across seven areas. Edit them to match how your organization works.
 | 3 | Planning | Anything bought from outside has a decision, or an open question with an owner | Decisions, Open questions, Budget |
 | 4 | Executing | Work for the next milestone is under way and has owners | Jira, Milestones |
 | 5 | Executing | Each requirement has a planned way to test it, with someone doing it | Requirements Matrix, Jira |
-| 6 | Executing | Lessons are being written down where the next project can find them | Ask |
+| 6 | Executing | Lessons, and the actual days finished work took, are written down where the next project can find them | Estimation Baseline, Ask |
 | 7 | Planning | Pages were updated in the last 14 days, and Status matches the facts | Project Home, all pages |
 | 8 | Planning | Baseline changes match an approved change, and no change has sat as Proposed for over 14 days | Changes, Milestones, Budget |
 | 9 | Closing | Requirements are Accepted or Dropped, and open risks, questions and tasks are closed or handed over | All pages, Jira |
@@ -36,7 +36,7 @@ Forty checks across seven areas. Edit them to match how your organization works.
 | # | From | What should be true | Where to look |
 |---|---|---|---|
 | 16 | Planning | Someone keeps the dates current | Ask |
-| 17 | Planning | Milestones and tasks have dates, owners, estimates and a workable order | Milestones, Tasks |
+| 17 | Planning | Milestones and tasks have dates, owners, a workable order, and estimates with a stated basis | Milestones, Tasks, Basis of Estimates |
 | 18 | Planning | No milestone or critical task is past its date without being done, and late forecasts have a known effect | Milestones, Tasks, Jira |
 
 ## Finance

@@ -9,7 +9,7 @@ Turn a rough starting point into a first plan the team can correct. The plan is 
 
 Load the `process-update` skill as well. Use its page templates, rules, ID format and writing steps. If you can't load it, tell the user and return the plan in the chat without writing it.
 
-This skill drafts the outline. `map-requirements` and `build-schedule` add the detail afterward.
+This skill drafts the outline. `map-requirements`, `estimate-work` and `build-schedule` add the detail afterward.
 
 For a software project, also read `references/starters.md`.
 
@@ -47,7 +47,7 @@ Mark where each item came from: **Given** (in the user's material) or **Suggeste
 
 ### 4. Handle dates honestly
 
-- Do not invent effort estimates. If nobody gave one, show the order of work and ask the owner for the estimate.
+- Do not invent effort estimates. If nobody gave one, show the order of work, and offer `estimate-work` to get one from the owner.
 - When there are estimates, load `build-schedule` and calculate the dates with its script. List the days off you used, or say that none were given. If you can't run the script, show the order of work without dates.
 - Put dates under Forecast. Leave every Baseline blank until the sponsor approves the plan.
 - If a fixed deadline doesn't fit the estimates, say so, with the size of the gap. Offer to cut scope, add people or move the date. Do not squeeze the estimates.
@@ -73,10 +73,11 @@ Ask what to change. Write nothing until the user approves the draft in the chat.
 
 Confirm the space and parent page. Create the first six pages from the templates, with Phase set to Planning and Status set to On track, unless the draft shows otherwise. `map-requirements` creates the Requirements Matrix page.
 
-Then offer the next two steps, in this order:
+Then offer the next steps, in this order:
 
 1. `map-requirements`, to link every requirement to a deliverable and a test
-2. `build-schedule`, to turn the deliverables into tasks and dates, and into Jira tasks if wanted
+2. `estimate-work`, to work out how long each piece takes, if estimates are missing or rough
+3. `build-schedule`, to turn the deliverables into tasks and dates, and into Jira tasks if wanted
 
 ### 7. Set the baseline later
 

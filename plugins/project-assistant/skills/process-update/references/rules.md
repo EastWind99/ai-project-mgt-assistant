@@ -7,7 +7,8 @@ Starting rules for approvals, risk ratings and data. The appropriate approval au
 | Change | Who approves |
 |---|---|
 | New or updated risk, open question, stakeholder or forecast | The project lead, or the person running the update |
-| New or changed deliverable, task or matrix row, before the first baseline | The project lead |
+| New or changed deliverable, task, estimate or matrix row, before the first baseline | The project lead. An estimate also needs the agreement of the person doing the work |
+| New or changed row in the Estimation Baseline | Whoever maintains that page |
 | Accepting a finished deliverable | The approver named on that deliverable |
 | Recording a decision | The project lead, once the notes show who made it |
 | New or changed requirement, before requirements are approved | The project lead |

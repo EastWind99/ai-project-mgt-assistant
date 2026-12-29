@@ -36,9 +36,11 @@ Mark tasks you added as Suggested.
 
 ### 4. Get estimates
 
+- If the Basis of Estimates table has a number for a task, use its "Time available" and effort as they stand. The Tasks table already holds the result.
+- If estimates are missing, rough or disputed, offer `estimate-work`. It covers expert judgment, past projects, T-shirt sizes, three-point and PERT. If the user already has numbers, carry on with them.
 - Use only estimates that people gave. Never make one up, and never shorten one to fit a deadline.
 - List the tasks without an estimate and ask, naming the owner. Send one list, not one question at a time.
-- An estimate is working days on the task, assuming the person is on it full time. If someone is half time, ask whether the estimate already allows for it.
+- The schedule needs working days on the calendar. If someone is half time, 5 days of effort is 10 working days. Ask whether a number already allows for this, and don't adjust it twice.
 - For uncertain work, offer a best, likely and worst case. The script weights them as (best + 4 × likely + worst) ÷ 6 and rounds up.
 - Ask for company holidays and planned time off. If none are given, say the dates don't allow for any.
 

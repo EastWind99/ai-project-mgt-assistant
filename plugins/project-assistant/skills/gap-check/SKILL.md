@@ -19,7 +19,7 @@ Read `references/process-map.md`. It lists 40 checks, when each one starts to ma
    - **Gap:** the pages show it is missing, late or contradictory.
    - **Ask:** the pages can't show it. A person has to say.
    - **Later:** it belongs to a later phase.
-5. **Allow for what hasn't been built yet.** If there is no Requirements Matrix or Tasks table, report that once, with the skill that creates it (`map-requirements` or `build-schedule`). Don't list each missing link or estimate as its own gap.
+5. **Allow for what hasn't been built yet.** If there is no Requirements Matrix or Tasks table, report that once, with the skill that creates it (`map-requirements`, `estimate-work` or `build-schedule`). Don't list each missing link or estimate as its own gap.
 6. **Look across pages.** The most useful gaps come from comparing pages:
    - A requirement that relies on a team or person not listed as a stakeholder
    - A risk response or requirement test with no owner, date, milestone or task behind it
