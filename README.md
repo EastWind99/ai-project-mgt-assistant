@@ -4,11 +4,11 @@ The AI Project Management Assistant is a Claude plugin that plans a project, kee
 
 Always check its work in the beginning, before you rely on it.
 
-**Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Estimating](#estimating) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
+**Contents:** [What it does](#what-it-does) · [Before you start](#before-you-start) · [Set it up](#set-it-up) · [Using it in each phase](#using-it-in-each-phase) · [Estimating](#estimating) · [Working with stakeholders](#working-with-stakeholders) · [Approvals and data rules](#approvals-and-data-rules) · [If something goes wrong](#if-something-goes-wrong) · [Test it](#test-it) · [What's in this repository](#whats-in-this-repository)
 
 ## What it does
 
-It has eight skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
+It has ten skills. You don't need to remember their names; ask in plain words and Claude picks the right one.
 
 | Skill | What it does | Say something like | Writes to Confluence or Jira? |
 |---|---|---|---|
@@ -17,13 +17,15 @@ It has eight skills. You don't need to remember their names; ask in plain words 
 | `estimate-work` | Estimates tasks from people's judgment and past work, using the techniques below | "Estimate these tasks" | After you approve |
 | `build-schedule` | Turns deliverables into tasks and dates, with the critical path and slack | "Build the schedule" | After you approve |
 | `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
+| `plan-engagement` | Works out where stakeholders stand, what you need from each, and how to get there | "Build a stakeholder engagement plan" | After you approve, on a restricted page |
+| `plan-communication` | Prepares next steps, agendas, outcomes, talking points and a communications plan | "What are my next steps to engage Dana?" | After you approve |
 | `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
 | `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
 | `ask-project` | Answers questions with sources, and compares options | "Why did we choose 30 days?" | Never |
 
 Each project has seven Confluence pages: Project Home, Scope and Requirements, Schedule and Budget, Risk Register, Decision and Change Log, Stakeholders, and Requirements Matrix. Jira holds the tasks and their progress. Confluence holds the estimates, dependencies and dates.
 
-One more page, the Estimation Baseline, is shared by all projects. It holds past work, so new estimates can be based on what similar work really took.
+Two more pages are optional. The Engagement Plan is private to the people you choose. The Estimation Baseline is shared by all projects. It holds past work, so new estimates can be based on what similar work really took.
 
 ## Before you start
 
@@ -150,6 +152,24 @@ Only the work and its actual days are required. Actual days means days of effort
 
 If two techniques disagree by more than 25%, it asks you to find out why and choose. It doesn't average them. The data describes work, not people, so don't use it to judge how fast someone is.
 
+## Working with stakeholders
+
+**Start with the plan.** Say "Build a stakeholder engagement plan." It lists who matters to the project, asks what you've seen from each person, and suggests one next step for each.
+
+**Then ask before each conversation:**
+
+| Say | What you get |
+|---|---|
+| "What are my next steps to engage [name]?" | One thing to do next, what follows, and what you owe them |
+| "What agenda should I create for this meeting?" | An agenda to share, and separate notes for you |
+| "What outcomes should I seek in this conversation?" | The best result, what's good enough, and what not to agree to on the spot |
+| "How should I raise the delay with [name]?" | An opening, questions to ask, and honest answers to hard questions |
+| "Create a communications plan" | Who hears what, when and from whom |
+
+It uses what's live on the project, such as decisions waiting on that person, so the pages need to be current. Afterward, tell it how the conversation went and it will propose the updates.
+
+**Keep the Engagement Plan page private.** Limit who can open it in Confluence before anything is written there. Notes about where people stand stay off every other page, and the assistant records what people said or did, not opinions about them. Even so, write as if they will read it one day.
+
 ## Approvals and data rules
 
 People make the decisions, and the assistant records them.
@@ -160,6 +180,7 @@ People make the decisions, and the assistant records them.
 | Recording a decision, or changing a requirement before requirements are approved | The project lead |
 | Changing deliverables, tasks, estimates or the matrix before the first baseline | The project lead. The person doing the work also agrees to the estimate |
 | Accepting a finished deliverable | The approver named on that deliverable |
+| Changing the engagement plan | The project lead |
 | The first baseline, and any later change to baseline scope, dates or budget | The sponsor |
 
 **Never paste in** contract wording, client names, client data or passwords. The assistant leaves these off the pages, but it still reads whatever you give it, including pages you can open. The rule is an instruction, not a security control, so use Confluence permissions to limit access.
@@ -184,7 +205,7 @@ The examples are made up, including the people, vendors and clients.
 2. Attach [`examples/test-input.md`](examples/test-input.md) and say "Process these notes."
 3. Compare the reply with [`examples/expected-result.md`](examples/expected-result.md). Wording, item order and the numbers on new rows may differ. The facts and the questions raised should not.
 
-[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other seven skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
+[`examples/other-skills-tests.md`](examples/other-skills-tests.md) has tests for the other nine skills. Tests 1 to 3 need the example project's pages in a Confluence test space first. To make them, attach `test-input.md` and say "Create the six pages for this project in my test space from Part 1. Then process the notes in Part 2."
 
 Run the tests again whenever you change a skill or a rule.
 

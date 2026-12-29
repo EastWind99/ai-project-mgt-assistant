@@ -1,10 +1,10 @@
 # Page templates
 
-Seven pages per project. Project Home is the parent; the other six sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
+Seven pages per project, plus a restricted Engagement Plan page if it is used. Project Home is the parent; the others sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
 
 Keep column names and order the same in every project. Dates are YYYY-MM-DD.
 
-Projects set up before version 0.6.0 may have no Deliverables, Tasks or Basis of Estimates table and no Requirements Matrix page, and may keep links in a "Spec or Jira link" column in Requirements. That's fine. Work with what is there, and add the new parts only when `map-requirements`, `estimate-work` or `build-schedule` is used.
+Projects set up before version 0.7.0 may have no Deliverables, Tasks or Basis of Estimates table and no Requirements Matrix or Engagement Plan page, and may keep links in a "Spec or Jira link" column in Requirements. That's fine. Work with what is there, and add the new parts only when `map-requirements`, `estimate-work`, `build-schedule`, `plan-engagement` or `plan-communication` is used.
 
 | Prefix | Item | Page |
 |---|---|---|
@@ -17,7 +17,8 @@ Projects set up before version 0.6.0 may have no Deliverables, Tasks or Basis of
 | R | Risk | Risk Register |
 | D | Decision | Decision and Change Log |
 | C | Change | Decision and Change Log |
-| S | Stakeholder | Stakeholders |
+| S | Stakeholder | Stakeholders, and the same ID on the Engagement Plan |
+| I | Interaction | Engagement Plan |
 | H | Past work | Estimation Baseline (shared by all projects) |
 
 IDs have three digits: R-001, R-002.
@@ -148,6 +149,15 @@ Status: Proposed, Approved, Rejected
 | ID | Name | Role | What they need | How to update them | Source |
 |---|---|---|---|---|---|
 
+Everyone on the project can see this page. Never record here how someone feels about the project.
+
+### Communications
+
+| Audience | What they need to know | Purpose | How | When | Sent by | Source |
+|---|---|---|---|---|---|---|
+
+Purpose: Decide, Act, Be ready, Stay informed
+
 ---
 
 ## 7. Requirements Matrix
@@ -160,6 +170,26 @@ One row for each pair of requirement and deliverable. A requirement or deliverab
 Test result: Not run, Passed, Failed
 Accepted by: the name and date, filled in only after the deliverable's approver accepts it.
 The approver and status are not repeated here. They are on the Scope and Requirements page.
+
+---
+
+## 8. Engagement Plan (restricted)
+
+Create this page only after the user confirms who can open it. Write every line as if the person will read it.
+
+### Plan
+
+| ID | Stakeholder | Influence | Effect on them | Current | Needed | Evidence | What matters to them | What we need from them | Approach | Next step | Owner | By | Status | Last reviewed |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+Influence and Effect on them: High, Medium, Low
+Current and Needed: Not aware, Opposed, Neutral, Supportive, Leading. Current can also be `Not known yet`
+Status: Open, Closed
+
+### Interactions
+
+| ID | Date | Stakeholder | About | What they said or agreed | Follow-up | Owner | By |
+|---|---|---|---|---|---|---|---|
 
 ---
 
