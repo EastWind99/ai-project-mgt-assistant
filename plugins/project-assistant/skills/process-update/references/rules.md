@@ -10,7 +10,7 @@ Starting rules for approvals, risk ratings and data. The appropriate approval au
 | New or changed deliverable, task, estimate or matrix row, before the first baseline | The project lead. An estimate also needs the agreement of the person doing the work |
 | New or changed row in the Estimation Baseline | Whoever maintains that page |
 | Accepting a finished deliverable | The approver named on that deliverable |
-| New or changed engagement plan row | The project lead, on a restricted page only |
+| New or changed engagement plan row | The project lead |
 | Recording a decision | The project lead, once the notes show who made it |
 | New or changed requirement, before requirements are approved | The project lead |
 | The first baseline for scope, dates or budget | The sponsor, logged as a decision |
@@ -46,6 +46,6 @@ If the notes contain any of these, list the topic under "Left out" without the d
 
 ### Views about people
 
-How someone feels about the project, or how best to approach them, goes only on the restricted Engagement Plan page. If notes contain this, propose it for that page, worded as what the person said or did. If there is no restricted page, list it under "Left out". Remarks about someone's character, health or private life are never recorded anywhere.
+How someone feels about the project, or how best to approach them, goes only on the Engagement Plan page. If notes contain this, propose it for that page, worded as what the person said or did. If there is no such page, list it under "Left out". Remarks about someone's character, health or private life are never recorded anywhere.
 
 This rule guides Claude. It does not block access. Use Confluence and SharePoint permissions to control what people can open.

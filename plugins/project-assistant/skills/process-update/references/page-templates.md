@@ -1,6 +1,6 @@
 # Page templates
 
-Seven pages per project, plus a restricted Engagement Plan page if it is used. Project Home is the parent; the others sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
+Seven pages per project, plus an Engagement Plan page if it is used. Project Home is the parent; the others sit under it. Title each page `[Project]: [Page name]`, because Confluence page titles must be unique in a space.
 
 Keep column names and order the same in every project. Dates are YYYY-MM-DD.
 
@@ -173,9 +173,9 @@ The approver and status are not repeated here. They are on the Scope and Require
 
 ---
 
-## 8. Engagement Plan (restricted)
+## 8. Engagement Plan
 
-Create this page only after the user confirms who can open it. Write every line as if the person will read it.
+Created like any other page. The user sets its permissions in Confluence. Write every line as if the person will read it.
 
 ### Plan
 

@@ -9,12 +9,12 @@ Work out what each stakeholder needs from the project, what the project needs fr
 
 Load the `process-update` skill as well. Use its page templates, rules and writing steps. If you can't load it, tell the user and return the plan in the chat without writing it.
 
-## This information is sensitive
+## Writing about people
 
-Views about where people stand can hurt trust if they are read in the wrong place, or written carelessly.
+Anyone who can open the project's pages may read this one, including the people on it.
 
 - **Keep them on the Engagement Plan page only.** Never put them on the Stakeholders page, in a status report, an agenda, a Jira task or a comment.
-- **Restrict the page first.** Before writing, ask the user to limit who can open it, and to confirm they have. If they haven't, give the plan in the chat only.
+- **Permissions are the user's call.** Create and update the page like any other project page. Don't ask for it to be restricted first, and don't hold back approved changes over it. When you first create the page, say in one line that it has the same access as the project's other pages, and that they can change that in Confluence.
 - **Write every line as if that person will read it.** Record what they said or did, not what they are like. "Asked twice for the test results before agreeing to a date", not "difficult" or "controlling".
 - **Use only work information about this project** that the user gives you or that is on the project's pages. Don't search the web, social media, other people's messages or HR information to learn about someone. Leave out health, family, beliefs, personality types and rumors, even if the user offers them.
 
@@ -99,7 +99,7 @@ For each person whose current and needed levels differ, or who has to do somethi
 
 Mark anything that is your view "(my suggestion)". Rank "Do these first" by what the project needs soonest, not by seniority.
 
-Write nothing until the user approves in the chat and confirms the page is restricted. Then follow the writing steps in `process-update`.
+Write nothing until the user approves in the chat. Then follow the writing steps in `process-update`.
 
 ## Keeping it current
 
