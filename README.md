@@ -18,7 +18,7 @@ It has ten skills. You don't need to remember their names; ask in plain words an
 | `build-schedule` | Turns deliverables into tasks and dates, with the critical path and slack | "Build the schedule" | After you approve |
 | `process-update` | Turns meeting notes or emails into proposed updates | "Process these notes for [project]" | After you approve |
 | `plan-engagement` | Works out where stakeholders stand, what you need from each, and how to get there | "Build a stakeholder engagement plan" | After you approve, on a restricted page |
-| `plan-communication` | Prepares next steps, agendas, outcomes, talking points and a communications plan | "What are my next steps to engage Dana?" | After you approve |
+| `plan-communication` | Prepares next steps, agendas, outcomes, talking points and a communications plan | "What are my next steps to engage [person]?" | After you approve |
 | `gap-check` | Finds what is missing, late or unowned, and what to fix first | "What are we missing on [project]?" | Never |
 | `project-status` | Writes a short status report | "Write a status update for the sponsor" | Only to save the report, if you ask |
 | `ask-project` | Answers questions with sources, and compares options | "Why did we choose 30 days?" | Never |
